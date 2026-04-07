@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dice Roller Simulator</title>
+  <style>
+    body {
+      background-color: yellow;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 100px;
+      transition: background-color 0.5s ease;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      background-color: lightgray;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    p {
+      font-size: 22px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎲 Dice Roller Simulator</h1>
+
+  <button id="rollBtn">Roll Dice</button>
+
+  <p id="result">You rolled: -</p>
+
+  <script>
+    const button = document.getElementById("rollBtn");
+    const result = document.getElementById("result");
+
+    button.addEventListener("click", () => {
+      const roll = Math.floor(Math.random() * 6) + 1;
+
+      result.textContent = "You rolled: " + roll;
+
+      // Change background color based on dice number
+      switch (roll) {
+        case 1:
+          document.body.style.backgroundColor = "red";
+          break;
+        case 2:
+          document.body.style.backgroundColor = "blue";
+          break;
+        case 3:
+          document.body.style.backgroundColor = "green";
+          break;
+        case 4:
+          document.body.style.backgroundColor = "orange";
+          break;
+        case 5:
+          document.body.style.backgroundColor = "purple";
+          break;
+        case 6:
+          document.body.style.backgroundColor = "pink";
+          break;
+      }
+
+      
+    });
+  </script>
+
+</body>
+</html>
+
